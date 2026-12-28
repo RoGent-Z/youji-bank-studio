@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f1ea" id="themeColorMeta" />
+  <title>优绩主义 · 题库工坊</title>
+  <link rel="icon" href="./favicon.svg?v=0.1.0" type="image/svg+xml" />
+  <link rel="stylesheet" href="./style.css?v=0.1.0" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand">
+        <span class="brand-bars" aria-hidden="true">
+          <span style="background:#2b437a"></span>
+          <span style="background:#0d6157"></span>
+          <span style="background:#9b2c2c"></span>
+        </span>
+        <span class="brand-text">题库工坊</span>
+      </div>
+
+      <div class="header-actions">
+        <a class="header-link" href="https://rogent-z.github.io/exam-quiz-hub/" id="backToHubLink">返回优绩主义 ↗</a>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切换深浅色主题">深浅</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <!-- Zone 1: Course Meta & Card Appearance + Live Preview -->
+    <section class="studio-grid">
+      <div class="panel panel-pad">
+        <h2 class="zone-title">课程与卡片颜色</h2>
+
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">课程名称</span>
+            <input type="text" class="text-input" id="metaTitle" placeholder="例如：马克思主义基本原理" />
+          </label>
+          <label class="field">
+            <span class="field-label">顶栏简称</span>
+            <input type="text" class="text-input" id="metaShort" placeholder="例如：马原" />
+          </label>
+          <label class="field">
+            <span class="field-label">课程标识（key）</span>
+            <input type="text" class="text-input mono" id="metaKey" placeholder="例如：mayuan" />
+          </label>
+          <label class="field">
+            <span class="field-label">单元称呼</span>
+            <input type="text" class="text-input" id="metaUnitLabel" value="章节" />
+          </label>
+          <label class="field">
+            <span class="field-label">推送节奏</span>
+            <select class="text-input" id="metaMode">
+              <option value="concept">概念辨析（偏交错）</option>
+              <option value="vocab">词汇词条（偏小块）</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">每轮题数</span>
+            <input type="number" class="text-input mono" id="metaQuizSize" value="50" min="5" max="200" />
+          </label>
+        </div>
+
+        <div class="palette-section">
+          <span class="field-label">预校准配色</span>
+          <div class="swatch-row" id="paletteSwatches"></div>
+        </div>
+
+        <div class="custom-color-row" id="customColorRow" hidden>
+          <label class="color-field">
+            <span>页面底色</span>
+            <input type="color" id="colorBg" value="#f4f1ea" />
+          </label>
+          <label class="color-field">
+            <span>卡片底色</span>
+            <input type="color" id="colorSurface" value="#fcfbf8" />
+          </label>
+          <label class="color-field">
+            <span>主题强调色</span>
+            <input type="color" id="colorAccent" value="#2b437a" />
+          </label>
+          <span class="contrast-status mono" id="contrastStatus"></span>
+        </div>
+      </div>
+
+      <div class="preview-panel" id="previewFrame">
+        <div class="preview-head">
+          <span class="field-label">卡片实时预览</span>
+          <button type="button" class="mini-btn" id="previewThemeToggle">切换日/夜</button>
+        </div>
+        <div class="preview-stage" id="previewStage"></div>
+      </div>
+    </section>
+
+    <!-- Zone 2: Source File Import & Dual-Mode Generation -->
+    <section class="panel panel-pad zone-block">
+      <div class="zone-head-row">
+        <h2 class="zone-title">导入原文并生成题库 JSON</h2>
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab is-active" data-mode="api">API 批量生成</button>
+          <button type="button" class="mode-tab" data-mode="manual">免 API 提示词模式</button>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.docx,.pdf" hidden />
+        <button type="button" class="btn btn-secondary" id="pickFileBtn">选择文件</button>
+        <span class="drop-meta mono" id="fileMeta">.txt / .md / .csv / .docx / .json（直接拖入亦可）</span>
+      </div>
+
+      <textarea class="text-input mono source-textarea" id="sourceText" placeholder="在此粘贴题库原文（或已有 youji-bank-v1 JSON / 题目数组）…"></textarea>
+      <div class="source-stats mono" id="sourceStats">0 字符 · 粗估 0 题 · 0 批</div>
+
+      <!-- API Mode (BYOK only — zero developer keys) -->
+      <div id="apiModePanel" class="mode-panel">
+        <div class="preset-row" id="apiPresets"></div>
+        <div class="api-grid">
+          <label class="field">
+            <span class="field-label">Base URL</span>
+            <input type="text" class="text-input mono" id="apiBaseUrl" placeholder="https://api.deepseek.com/v1" />
+          </label>
+          <label class="field">
+            <span class="field-label">Model</span>
+            <input type="text" class="text-input mono" id="apiModel" placeholder="deepseek-chat" />
+          </label>
+          <label class="field">
+            <span class="field-label">API Key（仅用户自备，直连服务商）</span>
+            <input type="password" class="text-input mono" id="apiKey" placeholder="sk-..." autocomplete="off" />
+          </label>
+        </div>
+        <div class="api-actions">
+          <label class="check-line">
+            <input type="checkbox" id="rememberKey" />
+            <span>在本浏览器记住 Key</span>
+          </label>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="runApiBtn">开始批量生成</button>
+            <button type="button" class="btn btn-secondary" id="retryFailedBtn" hidden>重试失败批</button>
+            <button type="button" class="btn btn-ghost" id="stopApiBtn" hidden>停止</button>
+          </div>
+        </div>
+        <div class="progress-wrap" id="apiProgressWrap" hidden>
+          <div class="progress-track"><div class="progress-fill" id="apiProgressFill"></div></div>
+          <div class="progress-status mono" id="apiProgressStatus"></div>
+        </div>
+      </div>
+
+      <!-- Manual No-API Fallback Mode -->
+      <div id="manualModePanel" class="mode-panel" hidden>
+        <div class="manual-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="prevChunkBtn">上一批</button>
+          <span class="mono" id="chunkIndicator">第 1 / 1 批</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="nextChunkBtn">下一批</button>
+          <button type="button" class="btn btn-primary btn-sm" id="copyPromptBtn">复制提示词 + 本批原文</button>
+        </div>
+        <textarea class="text-input mono reply-textarea" id="manualReply" placeholder="将网页版 AI 返回的 JSON 粘贴到这里…"></textarea>
+        <div class="manual-actions">
+          <button type="button" class="btn btn-secondary" id="parseManualBtn">合并解析本批 JSON</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone 3: Validation, Preview & One-Click Handoff -->
+    <section class="panel panel-pad zone-block">
+      <div class="zone-head-row">
+        <h2 class="zone-title">校验结果与导出</h2>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="sendToHubBtn" disabled>发送到优绩主义</button>
+          <button type="button" class="btn btn-secondary" id="downloadJsonBtn" disabled>下载 JSON</button>
+          <button type="button" class="btn btn-ghost" id="copyJsonBtn" disabled>复制 JSON</button>
+          <button type="button" class="btn btn-danger btn-sm" id="clearDraftBtn" hidden>清空</button>
+        </div>
+      </div>
+
+      <div class="val-summary mono" id="valSummary">尚未生成题目</div>
+      <div class="val-issues" id="valIssues"></div>
+      <div class="preview-list" id="questionPreviewList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./shared/schema.js?v=0.1.0"></script>
+  <script src="./shared/parser.js?v=0.1.0"></script>
+  <script src="./shared/prompt.js?v=0.1.0"></script>
+  <script src="./app.js?v=0.1.0"></script>
+</body>
+</html>

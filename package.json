@@ -1,0 +1,14 @@
+{
+  "name": "youji-bank-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-backend bank JSON generator & theme customizer for 优绩主义 (exam-quiz-hub). BYOK OpenAI-compatible API + no-API prompt workflow.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/studio.test.mjs",
+    "serve": "node scripts/dev-server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
