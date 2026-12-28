@@ -7,8 +7,21 @@
   var Prompt = window.YoujiPrompt;
 
   var HUB_URL = 'https://rogent-z.github.io/exam-quiz-hub/';
-  var THEME_KEY = 'youji-studio:theme:v1';
+  var THEME_KEY = 'exam-quiz:theme:v1';
+  var LEGACY_THEME_KEY = 'youji-studio:theme:v1';
   var API_KEY_STORAGE = 'youji-studio:api-cfg:v1';
+
+  var ICON_PATHS = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    maximize: '<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>',
+    minimize: '<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>',
+  };
+
+  function iconSvg(name, size) {
+    var sz = size || 17;
+    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON_PATHS[name] || '') + '</svg>';
+  }
 
   var state = {
     theme: 'light',
@@ -42,10 +55,52 @@
     toastTimer = setTimeout(function () { el.classList.remove('is-visible'); }, 2400);
   }
 
+  function getFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function renderThemeIcon() {
+    var btn = $('themeToggle');
+    if (btn) btn.innerHTML = iconSvg(state.theme === 'dark' ? 'sun' : 'moon', 17);
+  }
+
+  function renderFullscreenIcon() {
+    var btn = $('fullscreenToggle');
+    if (!btn) return;
+    var isFs = Boolean(getFullscreenElement());
+    btn.innerHTML = iconSvg(isFs ? 'minimize' : 'maximize', 17);
+    btn.setAttribute('aria-pressed', isFs ? 'true' : 'false');
+    btn.setAttribute('aria-label', isFs ? '退出全屏' : '进入全屏');
+  }
+
+  function toggleFullscreen() {
+    var root = document.documentElement;
+    if (getFullscreenElement()) {
+      var exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+      if (typeof exitFn !== 'function') { showToast('无法退出全屏'); return; }
+      try {
+        var ep = exitFn.call(document);
+        if (ep && typeof ep.catch === 'function') ep.catch(function () { showToast('无法退出全屏'); });
+      } catch (_) { showToast('无法退出全屏'); }
+      return;
+    }
+    var reqFn = root && (root.requestFullscreen || root.webkitRequestFullscreen);
+    var fsEnabled = document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false;
+    if (typeof reqFn !== 'function' || !fsEnabled) {
+      showToast('当前浏览器不支持全屏，可添加到主屏幕');
+      return;
+    }
+    try {
+      var rp = reqFn.call(root);
+      if (rp && typeof rp.catch === 'function') rp.catch(function () { showToast('无法进入全屏'); });
+    } catch (_) { showToast('无法进入全屏'); }
+  }
+
   function applyTheme(t) {
     state.theme = t === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', state.theme);
     $('themeColorMeta').setAttribute('content', state.theme === 'dark' ? '#121210' : '#f4f1ea');
+    renderThemeIcon();
     try { localStorage.setItem(THEME_KEY, state.theme); } catch (_) {}
   }
 
@@ -116,10 +171,24 @@
           '<h3 class="mock-title">' + esc(meta.title) + '</h3>' +
           '<span class="mono" style="font-size:12px;color:' + t.textMuted + '">' + count + ' 题</span>' +
         '</div>' +
-        '<div class="mock-stats" style="border-top:1px solid ' + t.border + ';border-bottom:1px solid ' + t.border + '">' +
-          '<div><span style="font-size:11.5px;color:' + t.textMuted + '">覆盖率</span><span class="mock-stat-val mono">0.0%</span></div>' +
-          '<div><span style="font-size:11.5px;color:' + t.textMuted + '">正确率</span><span class="mock-stat-val mono">—</span></div>' +
-          '<div><span style="font-size:11.5px;color:' + t.textMuted + '">错题本</span><span class="mock-stat-val mono">0</span></div>' +
+        '<div class="mock-score-row" style="border-top:1px solid ' + t.border + ';border-bottom:1px solid ' + t.border + '">' +
+          '<div class="mock-gauge-col">' +
+            '<div class="mock-arc-wrap">' +
+              '<svg class="mock-arc-svg" viewBox="0 0 160 92" aria-hidden="true">' +
+                '<path d="M 18 80 A 62 62 0 0 1 142 80" fill="none" stroke="' + t.borderStrong + '" stroke-width="5" stroke-dasharray="3 5" stroke-linecap="butt" />' +
+              '</svg>' +
+              '<div class="mock-arc-readout">' +
+                '<span class="mock-arc-val" style="color:' + t.accent + '">—</span>' +
+                '<span class="mock-arc-meta" style="color:' + t.textMuted + '">/ 100</span>' +
+              '</div>' +
+            '</div>' +
+            '<span style="font-size:11.5px;color:' + t.textMuted + '">暂无估分</span>' +
+          '</div>' +
+          '<div class="mock-stats">' +
+            '<div><span class="mock-stat-label" style="color:' + t.textMuted + '">覆盖率</span><span class="mock-stat-val mono">0.0%</span></div>' +
+            '<div><span class="mock-stat-label" style="color:' + t.textMuted + '">正确率</span><span class="mock-stat-val mono">—</span></div>' +
+            '<div><span class="mock-stat-label" style="color:' + t.textMuted + '">错题本</span><span class="mock-stat-val mono">0</span></div>' +
+          '</div>' +
         '</div>' +
         '<div class="mock-bars">' + bars + '</div>' +
         '<div class="mock-btn" style="background:' + t.accent + ';color:' + t.accentInk + '">开始 ' + meta.quizSize + ' 题 →</div>' +
@@ -350,11 +419,12 @@
 
   function init() {
     try {
-      var savedTheme = localStorage.getItem(THEME_KEY);
+      var savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
       if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
       else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
       else applyTheme('light');
     } catch (_) { applyTheme('light'); }
+    renderFullscreenIcon();
 
     try {
       var savedApi = JSON.parse(localStorage.getItem(API_KEY_STORAGE) || 'null');
@@ -379,6 +449,11 @@
     $('themeToggle').addEventListener('click', function () {
       applyTheme(state.theme === 'dark' ? 'light' : 'dark');
     });
+    if ($('fullscreenToggle')) {
+      $('fullscreenToggle').addEventListener('click', toggleFullscreen);
+    }
+    document.addEventListener('fullscreenchange', renderFullscreenIcon);
+    document.addEventListener('webkitfullscreenchange', renderFullscreenIcon);
     $('previewThemeToggle').addEventListener('click', function () {
       state.previewDark = !state.previewDark;
       renderPreviewCard();

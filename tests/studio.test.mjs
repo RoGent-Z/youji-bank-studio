@@ -123,4 +123,14 @@ test('studio CSS obeys zero shadows, zero backdrop-filter, zero gradients, and z
   assert.ok(!/backdrop-filter\s*:/i.test(css));
   assert.ok(!/(?:linear|radial|conic)-gradient/i.test(css));
   assert.ok(!/border-radius\s*:\s*999px/i.test(css));
+  assert.ok(css.includes('[hidden]') && css.includes('display: none !important'), '[hidden] guard required');
+  assert.ok(css.includes('grid-template-columns: 1fr auto 1fr;'), '3-col header must match 优绩主义');
+  assert.ok(css.includes('height: 60px;'), 'Desktop header height must match 优绩主义 (60px)');
+  assert.ok(css.includes('width: 7px;') && css.includes('height: 27px;'), 'Logo bar size must match 优绩主义');
+  assert.ok(css.includes('font-size: 23px;'), 'Logo font-size must match 优绩主义 (23px)');
+
+  const html = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
+  assert.ok(html.includes('id="fullscreenToggle"') && html.includes('id="themeToggle"'), 'Header must match both icon buttons');
+  const appJs = fs.readFileSync(path.join(publicDir, 'app.js'), 'utf8');
+  assert.ok(appJs.includes("'exam-quiz:theme:v1'"), 'Studio must share theme key with 优绩主义');
 });

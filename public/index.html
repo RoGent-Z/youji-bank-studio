@@ -4,25 +4,39 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f4f1ea" id="themeColorMeta" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="题库工坊" />
   <title>优绩主义 · 题库工坊</title>
-  <link rel="icon" href="./favicon.svg?v=0.1.0" type="image/svg+xml" />
-  <link rel="stylesheet" href="./style.css?v=0.1.0" />
+  <link rel="icon" href="./favicon.svg?v=0.1.1" type="image/svg+xml" />
+  <link rel="stylesheet" href="./style.css?v=0.1.1" />
 </head>
 <body>
   <header class="site-header">
     <div class="site-header-inner">
-      <div class="brand">
-        <span class="brand-bars" aria-hidden="true">
-          <span style="background:#2b437a"></span>
-          <span style="background:#0d6157"></span>
-          <span style="background:#9b2c2c"></span>
+      <a class="site-brand-btn" href="./" aria-label="题库工坊首页">
+        <span class="site-brand-bars" aria-hidden="true">
+          <span class="bar-mg"></span>
+          <span class="bar-en"></span>
+          <span class="bar-ext"></span>
         </span>
-        <span class="brand-text">题库工坊</span>
-      </div>
+        <span class="site-brand-text">题库工坊</span>
+      </a>
 
-      <div class="header-actions">
-        <a class="header-link" href="https://rogent-z.github.io/exam-quiz-hub/" id="backToHubLink">返回优绩主义 ↗</a>
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="切换深浅色主题">深浅</button>
+      <nav class="bank-switcher" aria-label="站点导航">
+        <a class="bank-tab" href="https://rogent-z.github.io/exam-quiz-hub/" id="backToHubLink">
+          <span class="bank-tab-name" data-label="返回优绩主义 ↗">返回优绩主义 ↗</span>
+        </a>
+        <span class="bank-tab is-active" aria-current="page">
+          <span class="bank-dot dot-ext" aria-hidden="true"></span>
+          <span class="bank-tab-name" data-label="题库工坊">题库工坊</span>
+        </span>
+      </nav>
+
+      <div class="site-header-actions">
+        <button type="button" class="icon-btn" id="fullscreenToggle" aria-label="进入全屏" aria-pressed="false"></button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切换深浅色主题"></button>
       </div>
     </div>
   </header>
@@ -182,9 +196,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./shared/schema.js?v=0.1.0"></script>
-  <script src="./shared/parser.js?v=0.1.0"></script>
-  <script src="./shared/prompt.js?v=0.1.0"></script>
-  <script src="./app.js?v=0.1.0"></script>
+  <script src="./shared/schema.js?v=0.1.1"></script>
+  <script src="./shared/parser.js?v=0.1.1"></script>
+  <script src="./shared/prompt.js?v=0.1.1"></script>
+  <script src="./app.js?v=0.1.1"></script>
 </body>
 </html>
