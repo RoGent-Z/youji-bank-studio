@@ -128,6 +128,7 @@ test('studio CSS obeys zero shadows, zero backdrop-filter, zero gradients, and z
   assert.ok(css.includes('height: 60px;'), 'Desktop header height must match 优绩主义 (60px)');
   assert.ok(css.includes('width: 7px;') && css.includes('height: 27px;'), 'Logo bar size must match 优绩主义');
   assert.ok(css.includes('font-size: 23px;'), 'Logo font-size must match 优绩主义 (23px)');
+  assert.ok(css.includes('left: -11px;'), 'Extra bar must hang left so logo text aligns identically with 优绩主义');
 
   const html = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
   assert.ok(html.includes('id="fullscreenToggle"') && html.includes('id="themeToggle"'), 'Header must match both icon buttons');

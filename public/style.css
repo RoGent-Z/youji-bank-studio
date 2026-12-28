@@ -188,6 +188,7 @@ a {
 }
 
 .site-brand-bars {
+  position: relative;
   display: inline-flex;
   gap: 4px;
 }
@@ -207,6 +208,9 @@ a {
 }
 
 .bar-ext {
+  position: absolute;
+  left: -11px;
+  top: 0;
   background: #2b437a;
 }
 
@@ -992,6 +996,10 @@ html[data-theme="dark"] .dot-ext {
   .site-brand-bars span {
     width: 6px;
     height: 22px;
+  }
+
+  .bar-ext {
+    position: static;
   }
 
   .bank-switcher {
