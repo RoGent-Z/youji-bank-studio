@@ -152,15 +152,8 @@
     }
 
     var count = state.validated && state.validated.ok ? state.validated.bank.total : 0;
-    var bars = [
-      [100, 0, 0], [35, 15, 50], [60, 10, 30], [20, 20, 60], [80, 5, 15],
-      [45, 5, 50], [70, 15, 15], [100, 0, 0], [50, 10, 40], [90, 0, 10],
-    ].map(function (seg) {
-      return '<div class="mock-bar" style="background:' + t.surfaceMuted + '">' +
-        (seg[0] ? '<span style="flex:' + seg[0] + ' 1 0;background:' + t.surfaceMuted + '"></span>' : '') +
-        (seg[1] ? '<span style="flex:' + seg[1] + ' 1 0;background:#a9261b"></span>' : '') +
-        (seg[2] ? '<span style="flex:' + seg[2] + ' 1 0;background:#1b6948"></span>' : '') +
-      '</div>';
+    var bars = Array.apply(null, Array(10)).map(function () {
+      return '<div class="mock-bar" style="background:' + t.surfaceMuted + '"></div>';
     }).join('');
 
     $('previewStage').innerHTML =
