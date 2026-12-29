@@ -151,8 +151,6 @@
       statusEl.textContent = '';
     }
 
-    $('previewStage').style.background = t.bg;
-    $('previewStage').style.borderColor = t.border;
     var count = state.validated && state.validated.ok ? state.validated.bank.total : 0;
     var bars = [
       [100, 0, 0], [35, 15, 50], [60, 10, 30], [20, 20, 60], [80, 5, 15],
