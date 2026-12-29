@@ -25,7 +25,6 @@
 
   var state = {
     theme: 'light',
-    previewDark: false,
     mode: 'api',
     palette: 'indigo',
     customTheme: { bg: '#f4f1ea', surface: '#fcfbf8', accent: '#2b437a' },
@@ -101,6 +100,7 @@
     document.documentElement.setAttribute('data-theme', state.theme);
     $('themeColorMeta').setAttribute('content', state.theme === 'dark' ? '#121210' : '#f4f1ea');
     renderThemeIcon();
+    if ($('paletteSwatches') && $('paletteSwatches').innerHTML) renderPreviewCard();
     try { localStorage.setItem(THEME_KEY, state.theme); } catch (_) {}
   }
 
@@ -139,7 +139,7 @@
   function renderPreviewCard() {
     var meta = getMetaFromForm();
     var resolved = Schema.resolveBankTheme(meta);
-    var t = state.previewDark ? resolved.dark : resolved.light;
+    var t = state.theme === 'dark' ? resolved.dark : resolved.light;
 
     var statusEl = $('contrastStatus');
     if (state.palette === 'custom') {
@@ -454,10 +454,6 @@
     }
     document.addEventListener('fullscreenchange', renderFullscreenIcon);
     document.addEventListener('webkitfullscreenchange', renderFullscreenIcon);
-    $('previewThemeToggle').addEventListener('click', function () {
-      state.previewDark = !state.previewDark;
-      renderPreviewCard();
-    });
 
     ['metaTitle', 'metaShort', 'metaKey', 'metaUnitLabel', 'metaMode', 'metaQuizSize'].forEach(function (id) {
       $(id).addEventListener('input', function () { revalidateAndRender(); });
