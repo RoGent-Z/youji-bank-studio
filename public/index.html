@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="题库工坊" />
   <title>优绩主义 · 题库工坊</title>
-  <link rel="icon" href="./favicon.svg?v=0.1.4" type="image/svg+xml" />
-  <link rel="stylesheet" href="./style.css?v=0.1.4" />
+  <link rel="icon" href="./favicon.svg?v=0.1.5" type="image/svg+xml" />
+  <link rel="stylesheet" href="./style.css?v=0.1.5" />
 </head>
 <body>
   <header class="site-header">
@@ -25,9 +25,6 @@
       </a>
 
       <nav class="bank-switcher" aria-label="站点导航">
-        <a class="bank-tab" href="https://rogent-z.github.io/exam-quiz-hub/" id="backToHubLink">
-          <span class="bank-tab-name" data-label="返回优绩主义 ↗">返回优绩主义 ↗</span>
-        </a>
         <span class="bank-tab is-active" aria-current="page">
           <span class="bank-dot dot-ext" aria-hidden="true"></span>
           <span class="bank-tab-name" data-label="题库工坊">题库工坊</span>
@@ -35,6 +32,9 @@
       </nav>
 
       <div class="site-header-actions">
+        <a class="icon-btn" href="https://rogent-z.github.io/exam-quiz-hub/" id="backToHubLink" aria-label="返回优绩主义" title="返回优绩主义">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
         <button type="button" class="icon-btn" id="fullscreenToggle" aria-label="进入全屏" aria-pressed="false"></button>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="切换深浅色主题"></button>
       </div>
@@ -196,9 +196,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./shared/schema.js?v=0.1.4"></script>
-  <script src="./shared/parser.js?v=0.1.4"></script>
-  <script src="./shared/prompt.js?v=0.1.4"></script>
-  <script src="./app.js?v=0.1.4"></script>
+  <script src="./shared/schema.js?v=0.1.5"></script>
+  <script src="./shared/parser.js?v=0.1.5"></script>
+  <script src="./shared/prompt.js?v=0.1.5"></script>
+  <script src="./app.js?v=0.1.5"></script>
 </body>
 </html>

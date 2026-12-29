@@ -131,6 +131,7 @@ test('studio CSS obeys zero shadows, zero backdrop-filter, zero gradients, and z
   assert.ok(css.includes('left: 50%;') && css.includes('height: 18px;'), 'Smaller indigo bar must sit centered between red and green');
 
   const html = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
+  assert.ok(html.includes('id="backToHubLink"') && html.includes('class="icon-btn" href="https://rogent-z.github.io/exam-quiz-hub/"'), 'Back button must be an icon-btn next to fullscreen');
   assert.ok(html.includes('id="fullscreenToggle"') && html.includes('id="themeToggle"'), 'Header must match both icon buttons');
   const appJs = fs.readFileSync(path.join(publicDir, 'app.js'), 'utf8');
   assert.ok(appJs.includes("'exam-quiz:theme:v1'"), 'Studio must share theme key with 优绩主义');
